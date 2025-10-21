@@ -19,9 +19,12 @@ def permission_to_write(api_root, collection_id):
 
 
 def collection_exists(api_root, collection_id):
-    if current_app.medallion_backend.get_collection(api_root, collection_id):
-        return True
-    return False
+    """TODO: Implement this function"""
+    try:
+        collection_info = current_app.medallion_backend.get_collection(api_root, collection_id)
+        return collection_info is not None
+    except:
+        return False
 
 
 @mod.route("/<string:api_root>/collections/<string:id_>/objects/", methods=["GET", "POST"])

@@ -65,18 +65,19 @@ class MemoryBackend(Backend):
                 break
 
     def get_collections(self, api_root):
+        """TODO: Implement this function"""
         if api_root not in self.data:
             return None  # must return None so 404 is raised
 
         api_info = self._get(api_root)
-        result = dict(collections=copy.deepcopy(api_info.get("collections", [])))
+        collections = copy.deepcopy(api_info.get("collections", []))
 
-        # Remove data that is not part of the response.
-        for collection in result["collections"]:
+        for collection in collections:
             collection.pop("manifest", None)
             collection.pop("responses", None)
             collection.pop("objects", None)
-        return result["collections"]
+
+        return collections
 
     def get_collection(self, api_root, id_):
         if api_root not in self.data:
