@@ -99,14 +99,8 @@ class MemoryBackend(Backend):
 
             for collection in collections:
                 if "id" in collection and id_ == collection["id"]:
-                    manifest = collection.get("manifest", [])
                     if filter_args:
                         full_filter = BasicFilter(filter_args)
-                        manifest = full_filter.process_filter(
-                            manifest,
-                            allowed_filters,
-                            None
-                        )
                     return manifest
 
     def get_api_root_information(self, api_root):
