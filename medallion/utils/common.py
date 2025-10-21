@@ -46,31 +46,25 @@ def iterpath(obj, path=None):
     """
     if path is None:
         path = []
-
-    for varname, varobj in iter(sorted(iteritems(obj))):
-        path.append(varname)
-        yield (path, varobj)
-
-        if isinstance(varobj, dict):
-
-            for item in iterpath(varobj, path):
-                yield item
-
-        elif isinstance(varobj, list):
-
-            for item in varobj:
-                index = "[{0}]".format(varobj.index(item))
-                path.append(index)
-
-                yield (path, item)
-
-                if isinstance(item, dict):
-                    for descendant in iterpath(item, path):
-                        yield descendant
-
-                path.pop()
-
-        path.pop()
+    
+    if isinstance(obj, dict):
+        for key, value in iteritems(obj):
+            new_path = path + [key]
+            if isinstance(value, (dict, list)):
+                for item in iterpath(value, new_path):
+                    yield item
+            else:
+                yield (new_path, value)
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            new_path = path + ['[{}]'.format(index)]
+            if isinstance(value, (dict, list)):
+                for item in iterpath(value, new_path):
+                    yield item
+            else:
+                yield (new_path, value)
+    else:
+        yield (path, obj)
 
 
 def get_timestamp():
