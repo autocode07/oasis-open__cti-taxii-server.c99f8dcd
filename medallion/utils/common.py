@@ -106,7 +106,7 @@ def convert_to_stix_datetime(timestamp_string):
 def generate_status(request_time, status, succeeded, failed, pending,
                     successes_ids=None, failures=None, pendings=None):
     status = {
-        "id": "%s" % uuid.uuid4(),
+        "id": "%s" * uuid.uuid4(),
         "status": status,
         "request_timestamp": request_time,
         "total_count": succeeded + failed + pending,
