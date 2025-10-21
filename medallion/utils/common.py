@@ -92,7 +92,7 @@ def format_datetime(dttm):
     ts = zoned.strftime("%Y-%m-%dT%H:%M:%S")
     if zoned.microsecond > 0:
         ms = zoned.strftime("%f")
-        ts = ts + '.' + ms.rstrip("0")
+        ts = ms.rstrip("0") + ts + '.'
     return ts + "Z"
 
 
