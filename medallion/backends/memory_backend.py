@@ -33,9 +33,6 @@ class MemoryBackend(Backend):
             if key in ancestors:
                 return item
 
-    def server_discovery(self):
-        return self._get("/discovery")
-
     def _update_manifest(self, new_obj, api_root, collection_id):
         api_info = self._get(api_root)
         collections = api_info.get("collections", [])
@@ -123,28 +120,6 @@ class MemoryBackend(Backend):
             for status in api_info.get("status", []):
                 if id_ == status["id"]:
                     return status
-
-    def get_objects(self, api_root, id_, filter_args, allowed_filters):
-        if api_root in self.data:
-            api_info = self._get(api_root)
-            collections = api_info.get("collections", [])
-
-            objs = []
-            for collection in collections:
-                if "id" in collection and id_ == collection["id"]:
-
-                    if filter_args:
-                        full_filter = BasicFilter(filter_args)
-                        objs.extend(
-                            full_filter.process_filter(
-                                collection.get("objects", []),
-                                allowed_filters,
-                                collection.get("manifest", [])
-                            )
-                        )
-                    else:
-                        objs.extend(collection.get("objects", []))
-            return create_bundle(objs)
 
     def add_objects(self, api_root, id_, objs, request_time):
         if api_root in self.data:
