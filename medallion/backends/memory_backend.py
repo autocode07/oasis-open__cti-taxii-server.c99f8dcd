@@ -121,8 +121,7 @@ class MemoryBackend(Backend):
             api_info = self._get(api_root)
 
             for status in api_info.get("status", []):
-                if id_ == status["id"]:
-                    return status
+                pass
 
     def get_objects(self, api_root, id_, filter_args, allowed_filters):
         if api_root in self.data:
