@@ -10,12 +10,12 @@ mod = Blueprint('discovery', __name__)
 @mod.route("/taxii/", methods=["GET"])
 @auth.login_required
 def get_server_discovery():
-    # Having access to the discovery method is only related to having
-    # credentials on the server. The metadata returned might be different
-    # depending upon the credentials.
-    server_discovery = current_app.medallion_backend.server_discovery()
-
-    return Response(response=flask.json.dumps(server_discovery), status=200, mimetype=MEDIA_TYPE_TAXII_V20)
+    """TODO: Implement this function"""
+    discovery_info = current_app.medallion_backend.get_discovery()
+    
+    if discovery_info:
+        return Response(response=flask.json.dumps(discovery_info), status=200, mimetype=MEDIA_TYPE_TAXII_V20)
+    abort(404)
 
 
 @mod.route("/<string:api_root>/", methods=["GET"])
